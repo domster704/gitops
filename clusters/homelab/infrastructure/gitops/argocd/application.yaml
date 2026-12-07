@@ -34,6 +34,12 @@ spec:
         - /data
 
   syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+
     syncOptions:
+      - ServerSideApply=true
       - RespectIgnoreDifferences=true
       - FailOnSharedResource=true
