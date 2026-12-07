@@ -6,6 +6,8 @@ global:
 configs:
   cm:
     application.resourceTrackingMethod: annotation
+    timeout.reconciliation: 15s
+    timeout.reconciliation.jitter: 10s
 
 dex:
   enabled: false
