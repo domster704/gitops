@@ -1,0 +1,39 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd
+  namespace: argocd
+
+spec:
+  project: infrastructure
+
+  sources:
+    - repoURL: https://argoproj.github.io/argo-helm
+      chart: argo-cd
+      targetRevision: "10.20.4"
+
+      helm:
+        releaseName: argocd
+        valueFiles:
+          - $values/clusters/homelab/infrastructure/gitops/argocd/values.yaml
+
+    - repoURL: git@github.com:domster704/gitops.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  ignoreDifferences:
+    - group: ""
+      kind: Secret
+      name: argocd-secret
+      namespace: argocd
+      jsonPointers:
+        - /data
+
+  syncPolicy:
+    syncOptions:
+      - RespectIgnoreDifferences=true
+      - FailOnSharedResource=true

@@ -1,0 +1,47 @@
+cni:
+  exclusive: false
+hubble:
+  relay:
+    enabled: true
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/worker: worker
+    podDisruptionBudget:
+      enabled: true
+      maxUnavailable: 1
+    replicas: 2
+    topologySpreadConstraints:
+    - labelSelector:
+        matchLabels:
+          k8s-app: hubble-relay
+      maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+    updateStrategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+  ui:
+    enabled: true
+    nodeSelector:
+      kubernetes.io/os: linux
+      node-role.kubernetes.io/worker: worker
+    replicas: 1
+    updateStrategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+ipam:
+  operator:
+    clusterPoolIPv4PodCIDRList:
+    - 10.42.0.0/16
+k8sServiceHost: 192.168.69.170
+k8sServicePort: "6443"
+kubeProxyReplacement: false
+operator:
+  replicas: 2
+rollOutCiliumPods: true
+socketLB:
+  hostNamespaceOnly: false

@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  # Projects
+  - projects/infrastructure.yaml
+  - projects/applications.yaml
+
+  # GitOps
+  - infrastructure/gitops/argocd/application.yaml
+
+  # Networking
+  - infrastructure/networking/metallb/namespace.yaml
+  - infrastructure/networking/metallb/application.yaml
+  - infrastructure/networking/metallb/config-application.yaml
+  - infrastructure/networking/cilium/application.yaml

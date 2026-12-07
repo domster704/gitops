@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: metallb-config
+  namespace: argocd
+
+spec:
+  project: infrastructure
+
+  source:
+    repoURL: git@github.com:domster704/gitops.git
+    targetRevision: main
+    path: clusters/homelab/infrastructure/networking/metallb/manifests
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: metallb-system
+
+  syncPolicy:
+    syncOptions:
+      - FailOnSharedResource=true

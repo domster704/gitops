@@ -1,0 +1,15 @@
+global:
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/worker: worker
+
+configs:
+  cm:
+    application.resourceTrackingMethod: annotation
+
+dex:
+  enabled: false
+
+server:
+  service:
+    type: ClusterIP

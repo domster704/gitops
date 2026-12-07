@@ -1,0 +1,16 @@
+.idea/
+.vscode/
+
+.env
+.env.*
+
+*.pem
+*.key
+*.kubeconfig
+
+kubeconfig
+kubeconfig.yaml
+id_rsa
+id_ed25519
+
+secrets.local.yaml

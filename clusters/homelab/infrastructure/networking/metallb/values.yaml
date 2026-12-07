@@ -1,0 +1,15 @@
+controller:
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/worker: worker
+frrk8s:
+  enabled: false
+speaker:
+  frr:
+    enabled: false
+  memberlist:
+    enabled: true
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/worker: worker
+  tolerateMaster: false
