@@ -3,9 +3,6 @@ global:
     kubernetes.io/os: linux
     node-role.kubernetes.io/worker: worker
 
-  affinity:
-    podAntiAffinity: hard
-
 configs:
   cm:
     application.resourceTrackingMethod: annotation
@@ -16,19 +13,22 @@ dex:
   enabled: false
 
 redis:
+  enabled: true
   image:
     repository: docker.io/library/redis
     tag: 8.6.4-alpine
+
+redis-ha:
+  enabled: false
 
 controller:
   replicas: 1
 
 server:
-  replicas: 2
+  replicas: 1
 
   pdb:
-    enabled: true
-    minAvailable: 1
+    enabled: false
 
   service:
     type: LoadBalancer
@@ -37,11 +37,10 @@ server:
       metallb.io/loadBalancerIPs: "192.168.70.130"
 
 repoServer:
-  replicas: 2
+  replicas: 1
 
   pdb:
-    enabled: true
-    minAvailable: 1
+    enabled: false
 
 applicationSet:
   enabled: false
