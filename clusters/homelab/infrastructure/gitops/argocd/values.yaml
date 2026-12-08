@@ -44,6 +44,8 @@ repoServer:
 
 applicationSet:
   enabled: false
+  replicas: 0
 
 notifications:
   enabled: false
+  replicas: 0
