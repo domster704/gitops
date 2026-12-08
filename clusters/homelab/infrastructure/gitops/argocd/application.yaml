@@ -38,6 +38,7 @@ spec:
       enabled: true
       prune: false
       selfHeal: true
+      allowEmpty: false
 
     syncOptions:
       - ServerSideApply=true

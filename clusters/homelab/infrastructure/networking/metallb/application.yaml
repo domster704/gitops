@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: metallb
   namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
 
 spec:
   project: infrastructure
@@ -20,6 +22,7 @@ spec:
     - repoURL: git@github.com:domster704/gitops.git
       targetRevision: main
       ref: values
+      path: clusters/homelab/infrastructure/networking/metallb/manifests
 
   destination:
     server: https://kubernetes.default.svc
@@ -51,6 +54,7 @@ spec:
       enabled: true
       prune: false
       selfHeal: true
+      allowEmpty: false
 
     syncOptions:
       - ServerSideApply=true

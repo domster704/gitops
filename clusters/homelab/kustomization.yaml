@@ -10,7 +10,5 @@ resources:
   - infrastructure/gitops/argocd/application.yaml
 
   # Networking
-  - infrastructure/networking/metallb/namespace.yaml
   - infrastructure/networking/metallb/application.yaml
-  - infrastructure/networking/metallb/config-application.yaml
   - infrastructure/networking/cilium/application.yaml
