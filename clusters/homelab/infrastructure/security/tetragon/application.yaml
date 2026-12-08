@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tetragon
+  namespace: argocd
+
+spec:
+  project: infrastructure
+
+  sources:
+    - repoURL: https://helm.cilium.io/
+      chart: tetragon
+      targetRevision: "1.8.0"
+
+      helm:
+        releaseName: tetragon
+        valueFiles:
+          - $values/clusters/homelab/infrastructure/security/tetragon/values.yaml
+
+    - repoURL: git@github.com:domster704/gitops.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+
+    syncOptions:
+      - ServerSideApply=true
+      - FailOnSharedResource=true

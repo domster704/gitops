@@ -12,3 +12,6 @@ resources:
   # Networking
   - infrastructure/networking/metallb/application.yaml
   - infrastructure/networking/cilium/application.yaml
+
+  # Security
+  - infrastructure/security/tetragon/application.yaml

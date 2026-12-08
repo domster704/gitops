@@ -1,0 +1,15 @@
+nodeSelector:
+  kubernetes.io/os: linux
+
+tolerations:
+  - operator: Exists
+
+tetragonOperator:
+  replicas: 1
+
+  nodeSelector:
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/worker: worker
+
+export:
+  mode: stdout
