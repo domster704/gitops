@@ -1,0 +1,41 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - aggregated-metrics-reader.yaml
+  - auth-delegator.yaml
+  - auth-reader.yaml
+  - metrics-apiservice.yaml
+  - metrics-server-deployment.yaml
+  - metrics-server-service.yaml
+  - resource-reader.yaml
+
+patches:
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: metrics-server
+      namespace: kube-system
+
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: metrics-server
+        namespace: kube-system
+
+      spec:
+        replicas: 1
+
+        strategy:
+          type: RollingUpdate
+          rollingUpdate:
+            maxSurge: 1
+            maxUnavailable: 0
+
+        template:
+          spec:
+            nodeSelector:
+              kubernetes.io/os: linux
+              node-role.kubernetes.io/worker: worker

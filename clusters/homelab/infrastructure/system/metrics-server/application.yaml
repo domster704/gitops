@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: metrics-server
+  namespace: argocd
+
+spec:
+  project: infrastructure
+
+  source:
+    repoURL: git@github.com:domster704/gitops.git
+    targetRevision: main
+    path: clusters/homelab/infrastructure/system/metrics-server/manifests
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+
+    syncOptions:
+      - ServerSideApply=true
+      - FailOnSharedResource=true

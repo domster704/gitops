@@ -12,3 +12,6 @@ resources:
   # Networking
   - infrastructure/networking/metallb/application.yaml
   - infrastructure/networking/cilium/application.yaml
+
+  # System
+  - infrastructure/system/metrics-server/application.yaml
