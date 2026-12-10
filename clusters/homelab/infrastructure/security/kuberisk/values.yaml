@@ -3,5 +3,5 @@ image:
   tag: "0.5.1"
   pullPolicy: Never
 response:
-  enabled: false
+  enabled: true
   ttlSeconds: 60
