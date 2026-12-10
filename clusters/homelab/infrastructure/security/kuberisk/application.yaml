@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kuberisk
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: research
+  sources:
+    - repoURL: git@github.com:domster704/kuberisk.git
+      targetRevision: master
+      path: charts/kuberisk
+      helm:
+        valueFiles:
+          - $values/clusters/homelab/infrastructure/security/kuberisk/values.yaml
+
+    - repoURL: git@github.com:domster704/gitops.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: security-system
+  syncPolicy:
+    syncOptions:
+      - PruneLast=true

@@ -1,0 +1,43 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: research
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: KubeRisk laboratory security research
+  
+  sourceRepos:
+    - git@github.com:domster704/gitops.git
+    - git@github.com:domster704/kuberisk.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: security-system
+
+    - server: https://kubernetes.default.svc
+      namespace: security-lab
+
+    - server: https://kubernetes.default.svc
+      namespace: kube-system
+
+  clusterResourceWhitelist:
+    - group: apiextensions.k8s.io
+      kind: CustomResourceDefinition
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ServiceAccount
+    - group: apps
+      kind: Deployment
+    - group: apps
+      kind: DaemonSet
+    - group: rbac.authorization.k8s.io
+      kind: Role
+    - group: rbac.authorization.k8s.io
+      kind: RoleBinding

@@ -1,0 +1,7 @@
+image:
+  repository: kuberisk
+  tag: "0.5.0"
+  pullPolicy: Never
+response:
+  enabled: false
+  ttlSeconds: 60
