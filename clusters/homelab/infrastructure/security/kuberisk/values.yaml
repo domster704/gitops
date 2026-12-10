@@ -1,7 +1,9 @@
 image:
-  repository: kuberisk
+  repository: registry.home.arpa:5000/kuberisk
   tag: "0.5.1"
-  pullPolicy: Never
+  pullPolicy: IfNotPresent
+imagePullSecrets:
+  - name: kuberisk-registry
 response:
   enabled: true
   ttlSeconds: 60
