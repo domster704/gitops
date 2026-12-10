@@ -5,6 +5,7 @@ resources:
   # Projects
   - projects/infrastructure.yaml
   - projects/applications.yaml
+  - projects/research.yaml
 
   # GitOps
   - infrastructure/gitops/argocd/application.yaml
