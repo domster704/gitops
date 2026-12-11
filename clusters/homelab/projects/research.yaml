@@ -33,10 +33,14 @@ spec:
       kind: Service
     - group: ""
       kind: ServiceAccount
+    - group: ""
+      kind: Pod
     - group: apps
       kind: Deployment
     - group: apps
       kind: DaemonSet
+    - group: apps
+      kind: ReplicaSet
     - group: rbac.authorization.k8s.io
       kind: Role
     - group: rbac.authorization.k8s.io
