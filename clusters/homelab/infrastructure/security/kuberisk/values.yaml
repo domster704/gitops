@@ -1,7 +1,7 @@
 image:
   repository: registry.home.arpa:5000/kuberisk
   tag: "0.5.1"
-  pullPolicy: IfNotPresent
+  pullPolicy: Always
 imagePullSecrets:
   - name: registry-credentials
 response:
