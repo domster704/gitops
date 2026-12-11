@@ -9,7 +9,7 @@ response:
   ttlSeconds: 60
 
 llm:
-  reasoningEffort: low
+  reasoningEffort: medium
   responseFormat: json_schema
 
 profiles:
