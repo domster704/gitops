@@ -8,6 +8,10 @@ response:
   enabled: true
   ttlSeconds: 60
 
+llm:
+  reasoningEffort: low
+  responseFormat: json_schema
+
 profiles:
   normal:
     documentId: lab-normal-v1
