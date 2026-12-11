@@ -5,7 +5,7 @@ image:
 imagePullSecrets:
   - name: registry-credentials
 response:
-  enabled: false
+  enabled: true
   ttlSeconds: 60
 
 llm:
