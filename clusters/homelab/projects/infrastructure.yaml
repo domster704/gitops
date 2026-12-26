@@ -15,6 +15,7 @@ spec:
     - https://argoproj.github.io/argo-helm
     - https://helm.cilium.io/
     - https://metallb.github.io/metallb
+    - https://blob.istio.io/istio-release/charts
 
   destinations:
     - server: https://kubernetes.default.svc
@@ -28,6 +29,9 @@ spec:
 
     - server: https://kubernetes.default.svc
       namespace: cilium-secrets
+
+    - server: https://kubernetes.default.svc\
+      namespace: istio-system
 
   clusterResourceWhitelist:
     - group: "*"
