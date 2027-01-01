@@ -1,5 +1,8 @@
 profile: ambient
 
+base:
+  validationFailurePolicy: Fail
+
 autoscaleEnabled: false
 replicaCount: 1
 
