@@ -15,7 +15,7 @@ spec:
     - https://argoproj.github.io/argo-helm
     - https://helm.cilium.io/
     - https://metallb.github.io/metallb
-    - https://blob.istio.io/istio-release/charts
+    - ghcr.io/istio/release/charts
 
   destinations:
     - server: https://kubernetes.default.svc

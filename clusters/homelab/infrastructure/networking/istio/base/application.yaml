@@ -10,7 +10,7 @@ spec:
   project: infrastructure
 
   sources:
-    - repoURL: https://blob.istio.io/istio-release/charts
+    - repoURL: ghcr.io/istio/release/charts
       chart: base
       targetRevision: "1.32.2"
 
