@@ -37,7 +37,7 @@ ipam:
   operator:
     clusterPoolIPv4PodCIDRList:
     - 10.42.0.0/16
-k8sServiceHost: 192.168.69.170
+k8sServiceHost: api.k3s.domster704.com
 k8sServicePort: "6443"
 kubeProxyReplacement: false
 operator:
