@@ -1,0 +1,30 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: homelab
+  namespace: istio-ingress
+
+spec:
+  gatewayClassName: istio
+
+  infrastructure:
+    annotations:
+      metallb.io/address-pool: lan-pool
+    metallb.io/loadBalancerIPs: "192.168.101.1"
+
+    parametersRef:
+      group: ""
+      kind: ConfigMap
+      name: gateway-options
+
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              gateway-access: "true"

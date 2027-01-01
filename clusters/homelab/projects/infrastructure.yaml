@@ -33,6 +33,9 @@ spec:
     - server: https://kubernetes.default.svc
       namespace: istio-system
 
+    - server: https://kubernetes.default.svc
+      namespace: istio-ingress
+
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"

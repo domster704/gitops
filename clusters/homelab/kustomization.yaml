@@ -15,6 +15,9 @@ resources:
   - infrastructure/networking/gateway-api/application.yaml
   - infrastructure/networking/istio/base/application.yaml
   - infrastructure/networking/istio/istiod/application.yaml
+  - infrastructure/networking/istio/cni/application.yaml
+  - infrastructure/networking/istio/ztunnel/application.yaml
+  - infrastructure/networking/istio/gateway/application.yaml
 
   # Security
   - infrastructure/security/tetragon/application.yaml 
