@@ -30,7 +30,7 @@ spec:
     - server: https://kubernetes.default.svc
       namespace: cilium-secrets
 
-    - server: https://kubernetes.default.svc\
+    - server: https://kubernetes.default.svc
       namespace: istio-system
 
   clusterResourceWhitelist:
