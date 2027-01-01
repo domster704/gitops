@@ -14,6 +14,7 @@ resources:
   - infrastructure/networking/cilium/application.yaml
   - infrastructure/networking/gateway-api/application.yaml
   - infrastructure/networking/istio/base/application.yaml
+  - infrastructure/networking/istio/istiod/application.yaml
 
   # Security
   - infrastructure/security/tetragon/application.yaml 
