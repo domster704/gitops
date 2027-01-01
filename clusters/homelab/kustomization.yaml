@@ -13,6 +13,11 @@ resources:
   - infrastructure/networking/metallb/application.yaml
   - infrastructure/networking/cilium/application.yaml
   - infrastructure/networking/gateway-api/application.yaml
+  - infrastructure/networking/istio/base/application.yaml
 
   # Security
   - infrastructure/security/tetragon/application.yaml 
+
+  # Portfolio
+  - applications/portfolio/cms/application.yaml
+  - applications/portfolio/front/application.yaml
