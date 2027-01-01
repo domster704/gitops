@@ -5,7 +5,6 @@ resources:
   # Projects
   - projects/infrastructure.yaml
   - projects/applications.yaml
-  # - projects/research.yaml
 
   # GitOps
   - infrastructure/gitops/argocd/application.yaml
@@ -17,4 +16,3 @@ resources:
 
   # Security
   - infrastructure/security/tetragon/application.yaml 
-  # - infrastructure/security/kuberisk/application.yaml
