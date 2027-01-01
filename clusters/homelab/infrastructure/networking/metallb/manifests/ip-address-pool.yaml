@@ -6,6 +6,6 @@ metadata:
 
 spec:
   addresses:
-    - 192.168.70.130-192.168.70.179
+    - 192.168.101.1-192.168.101.254
 
   autoAssign: true
